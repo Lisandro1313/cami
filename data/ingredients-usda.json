@@ -1,0 +1,152 @@
+[
+  {
+    "id": "vodka",
+    "name": "Vodka",
+    "category": "spirit"
+  },
+  {
+    "id": "campari",
+    "name": "Campari",
+    "category": "liqueur"
+  },
+  {
+    "id": "fernet",
+    "name": "Fernet Branca",
+    "category": "liqueur"
+  },
+  {
+    "id": "orange_juice",
+    "name": "Orange Juice",
+    "category": "mixer"
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "category": "vegetable"
+  },
+  {
+    "id": "pollo",
+    "name": "Chicken",
+    "category": "protein"
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "category": "dairy"
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "category": "fresh"
+  },
+  {
+    "id": "lime",
+    "name": "Lime",
+    "category": "fresh"
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "category": "herb"
+  },
+  {
+    "id": "sugar",
+    "name": "Sugar",
+    "category": "other"
+  },
+  {
+    "id": "rum",
+    "name": "Rum",
+    "category": "spirit"
+  },
+  {
+    "id": "gin",
+    "name": "Gin",
+    "category": "spirit"
+  },
+  {
+    "id": "tequila",
+    "name": "Tequila",
+    "category": "spirit"
+  },
+  {
+    "id": "whiskey",
+    "name": "Whiskey",
+    "category": "spirit"
+  },
+  {
+    "id": "cola",
+    "name": "Cola",
+    "category": "mixer"
+  },
+  {
+    "id": "soda",
+    "name": "Soda Water",
+    "category": "mixer"
+  },
+  {
+    "id": "tonic",
+    "name": "Tonic Water",
+    "category": "mixer"
+  },
+  {
+    "id": "cranberry",
+    "name": "Cranberry Juice",
+    "category": "mixer"
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple Juice",
+    "category": "mixer"
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato Juice",
+    "category": "mixer"
+  },
+  {
+    "id": "ginger_ale",
+    "name": "Ginger Ale",
+    "category": "mixer"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "category": "other"
+  },
+  {
+    "id": "cream",
+    "name": "Heavy Cream",
+    "category": "dairy"
+  },
+  {
+    "id": "chocolate",
+    "name": "Chocolate",
+    "category": "other"
+  },
+  {
+    "id": "vanilla",
+    "name": "Vanilla Extract",
+    "category": "spice"
+  },
+  {
+    "id": "basil",
+    "name": "Basil",
+    "category": "herb"
+  },
+  {
+    "id": "ginger",
+    "name": "Ginger",
+    "category": "spice"
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "category": "vegetable"
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "category": "vegetable"
+  }
+]
