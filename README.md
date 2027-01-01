@@ -1,297 +1,65 @@
-# 🍸 CAMI - Cock And Mix Intelligent
+# CAMI
 
-**La primera app que predice sabor, aroma, textura y resultado final de comidas y tragos antes de hacerlos.**
+Write a drink or a dish and CAMI estimates how it will taste, warns you when two ingredients clash and tells you how to fix it. The interface is in Spanish.
 
-![CAMI Logo](https://img.shields.io/badge/CAMI-Taste%20Simulator-orange?style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?style=for-the-badge&logo=typescript)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4-green?style=for-the-badge&logo=openai)
+![Analysis of a margarita with milk](docs/analysis.png)
 
----
+<img src="docs/analysis-mobile.png" alt="Result on a phone" width="300">
 
-## 💡 ¿Qué hace CAMI?
+## What it does
 
-CAMI es una aplicación de análisis sensorial impulsada por IA que te permite:
+- Estimates sweetness, acidity, bitterness, umami, salt, body and alcohol from the amount of each ingredient.
+- Detects conflicts such as lemon with milk, and explains the cause and the solution.
+- Gives a score and says what took points away.
+- Adds up the cost if you enter prices, and suggests a selling price.
+- Says which ingredients it does not know instead of guessing.
 
-- ✨ **Predecir el perfil de sabor** de cocteles y platos antes de prepararlos
-- 👃 **Analizar aromas dominantes** (cítricos, herbales, florales, etc.)
-- 👅 **Evaluar textura y cuerpo** (cremosidad, suavidad, jugosidad)
-- 👁️ **Visualizar la apariencia final** con sugerencias de presentación
-- 🔮 **Taste Simulator**: Radar chart interactivo que muestra el perfil sensorial
-- 💡 **Sugerencias de mejora** personalizadas por IA
-- 🎨 **Variantes automáticas** (versión más fresca, premium, instagrammable)
-- 💰 **Calculadora de costos** y rentabilidad
+## Run it
 
----
-
-## 🚀 Características Principales
-
-### 1️⃣ Perfil de Sabor Final
-
-Análisis completo de:
-
-- Dulzor, acidez, amargor, frescura
-- Intensidad alcohólica
-- Balance del blend
-- Persistencia en boca
-- Contraste de aromas
-- Notas altas, medias y bajas
-
-### 2️⃣ Aromas Probables
-
-Detecta y predice:
-
-- Cítrico, herbal, floral
-- Torrefacto, azucarado, especiado
-- Aromas primarios y secundarios
-- Intensidad aromática
-
-### 3️⃣ Textura y Cuerpo
-
-Evalúa:
-
-- Nivel de cuerpo (ligero, medio, completo, cremoso, aterciopelado)
-- Sensación en boca
-- Suavidad, cremosidad, jugosidad
-- Nivel de reducción esperado
-
-### 4️⃣ Apariencia Final
-
-Predice:
-
-- Color y opacidad
-- Presentación ideal según técnica
-- Sugerencias de garnish/plating estilizado
-
-### 5️⃣ Taste Simulator 🔮
-
-**Spider Chart visual** que muestra:
-
-- 8 dimensiones sensoriales
-- Actualización dinámica al cambiar ingredientes
-- Perfecto para compartir en redes sociales
-
-### 6️⃣ Modos: Bartender & Chef
-
-- **Modo Bartender**: Técnicas de coctelería (shake, stir, muddle, blend)
-- **Modo Chef**: Técnicas culinarias (braseado, rostizado, sous-vide, ahumado)
-
----
-
-## 🏗️ Arquitectura Técnica
-
-### Frontend
-
-- **Next.js 15** con App Router
-- **TypeScript** para type safety
-- **Tailwind CSS** para UI elegante y responsive
-- **Recharts** para visualización de datos (radar chart)
-- **Zustand** para state management
-- **Lucide React** para iconografía
-- **Framer Motion** para animaciones suaves
-
-### Backend
-
-- **Next.js API Routes** (serverless functions)
-- **OpenAI GPT-4** para análisis sensorial
-- Sistema de embeddings para ingredientes
-
-### Base de Datos
-
-- Base de datos en memoria de ingredientes con perfiles sensoriales
-- Sistema de técnicas categorizadas
-- (Fácilmente expandible a PostgreSQL/MongoDB)
-
----
-
-## 📦 Instalación
-
-### Prerrequisitos
-
-- Node.js 18+
-- npm, yarn o pnpm
-- Cuenta de OpenAI con API key
-
-### Paso 1: Clonar o navegar al proyecto
-
-```bash
-cd "c:\Users\Usuario\OneDrive\Escritorio\CAMI"
-```
-
-### Paso 2: Instalar dependencias
+You need Node.js 22.18 or newer. No key or account is needed.
 
 ```bash
 npm install
+npm run dev    # http://localhost:3000
 ```
 
-### Paso 3: Configurar variables de entorno
+## Optional extras
 
-Crea un archivo `.env.local` en la raíz del proyecto:
+Copy `.env.local.example` to `.env.local`. These values are only read on the server.
 
-```env
-OPENAI_API_KEY=sk-tu-api-key-aqui
-OPENAI_MODEL=gpt-4-turbo-preview
+- **Calories.** Add a free `USDA_API_KEY` and run `npm run import-nutrition`. It looks up each ingredient in USDA FoodData Central and fills `data/nutrition.json`. Check the names it found before using them. The file is empty in this repository, so calories are not shown until you run it.
+- **Written comment.** Set `OLLAMA_URL` to a local [Ollama](https://ollama.com) server. The model only writes two sentences. It never changes the score.
+
+## How it works
+
+```
+components/, app/page.tsx   form and results
+app/api/analyze/route.ts    receives the recipe
+lib/recipe.ts               checks the data
+lib/analyze.ts              flavour, score and suggestions
+lib/reactions.ts            conflict rules
+lib/ingredients.ts          flavour values
+lib/comment.ts              optional local model
 ```
 
-Para obtener tu API key:
+The score starts at 9. Each conflict and each imbalance takes points away, so the same recipe always gets the same result and every point can be explained.
 
-1. Ve a [platform.openai.com](https://platform.openai.com)
-2. Crea una cuenta o inicia sesión
-3. Ve a API Keys y genera una nueva key
+## Security
 
-### Paso 4: Ejecutar en desarrollo
+- The API checks types, ranges and sizes before using the data.
+- The USDA key is used only by the import script, and travels in a header so it does not end up in logs.
+- Text from people and from the model is shown as plain text.
+
+## Tests
 
 ```bash
-npm run dev
+npm test
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+They cover known recipes, conflicts, units, invalid data and the USDA client with simulated answers.
 
----
+## Known limits
 
-## 🎯 Cómo Usar CAMI
-
-### Ejemplo 1: Cóctel con Vodka y Frutos Rojos
-
-1. **Selecciona modo Bartender**
-2. **Agrega ingredientes:**
-
-   - Vodka: 30 ml
-   - Almíbar de frutos rojos: 15 ml
-   - Jugo de lima: 10 ml
-   - Menta: 5 hojas
-
-3. **Selecciona técnica:** Shake
-4. **Click en "Predecir Resultado Final"**
-
-**Resultado esperado:**
-
-- 🔮 Radar sensorial visual
-- 👃 Aromas: Frutal, herbal, fresco
-- 👅 Sabor: Dulce medio, ácido bajo, frescura alta
-- 🎨 Color: Rubí suave
-- 💡 Recomendación: "Cóctel refrescante ideal para aperitivo"
-
-### Ejemplo 2: Roast Beef Braseado
-
-1. **Selecciona modo Chef**
-2. **Agrega ingredientes:**
-
-   - Roast beef: 1 kg
-   - Naranja: 1 unidad
-   - Cebolla: 1 unidad
-   - Morrón: 1 unidad
-   - Zanahoria: 2 unidades
-
-3. **Selecciona técnica:** Braseado (6h)
-4. **Click en "Predecir Resultado Final"**
-
-**Resultado esperado:**
-
-- 🔮 Perfil sensorial con alto umami
-- 👃 Aromas: Caramelizado, cítrico, dulce
-- 👅 Textura: Extremadamente tierno, jugoso
-- 🎨 Salsa espesa brillante
-- 💡 Notas cítricas por la naranja
-
----
-
-## 📊 Estructura del Proyecto
-
-```
-CAMI/
-├── app/
-│   ├── api/
-│   │   └── analyze/
-│   │       └── route.ts          # API endpoint con OpenAI
-│   ├── layout.tsx                # Layout principal
-│   ├── page.tsx                  # Página home
-│   └── globals.css               # Estilos globales
-├── components/
-│   ├── Header.tsx                # Header con mode switcher
-│   ├── RecipeInput.tsx           # Input de ingredientes/técnicas
-│   ├── TasteRadar.tsx            # Spider chart (Taste Simulator)
-│   └── ResultsPanel.tsx          # Panel de resultados completo
-├── lib/
-│   ├── store.ts                  # Zustand state management
-│   ├── ingredients-database.ts   # Base de datos de ingredientes
-│   └── techniques-database.ts    # Base de datos de técnicas
-├── types/
-│   └── index.ts                  # TypeScript types/interfaces
-├── package.json
-├── tsconfig.json
-├── tailwind.config.ts
-└── next.config.ts
-```
-
----
-
-## 🧪 Expansiones Futuras
-
-### v2.0 Roadmap
-
-- [ ] Base de datos persistente (PostgreSQL)
-- [ ] Autenticación de usuarios
-- [ ] Guardar recetas favoritas
-- [ ] Compartir en redes sociales
-- [ ] Modo colaborativo
-- [ ] Integración con catálogos de proveedores
-- [ ] App móvil (React Native)
-- [ ] Sistema de ratings comunitario
-
-### Funciones Premium
-
-- [ ] Análisis nutricional completo
-- [ ] Sugerencias basadas en maridaje
-- [ ] Modo "chef virtual" con video paso a paso
-- [ ] Generador de menús completos
-- [ ] Integración con smart kitchen devices
-
----
-
-## 🔧 Tecnologías Utilizadas
-
-| Tecnología    | Uso                     |
-| ------------- | ----------------------- |
-| Next.js 15    | Framework React con SSR |
-| TypeScript    | Type safety             |
-| Tailwind CSS  | Styling                 |
-| OpenAI GPT-4  | Análisis sensorial IA   |
-| Recharts      | Visualización de datos  |
-| Zustand       | State management        |
-| Lucide React  | Iconografía             |
-| Framer Motion | Animaciones             |
-
----
-
-## 🤝 Contribuciones
-
-¿Quieres mejorar CAMI? ¡Contribuciones son bienvenidas!
-
-1. Fork el proyecto
-2. Crea una rama (`git checkout -b feature/nueva-funcion`)
-3. Commit tus cambios (`git commit -m 'Agrega nueva función'`)
-4. Push a la rama (`git push origin feature/nueva-funcion`)
-5. Abre un Pull Request
-
----
-
-## 📝 Licencia
-
-Este proyecto está bajo licencia MIT. Ver archivo `LICENSE` para más detalles.
-
----
-
-## 👨‍💻 Autor
-
-Desarrollado con ❤️ y mucha creatividad.
-
-**CAMI** - _Cock And Mix Intelligent_
-
----
-
-## 🌟 ¿Te gusta CAMI?
-
-¡Dale una ⭐ al proyecto y compártelo con la comunidad!
-
-**#CAMI #TasteSimulator #CocktailAI #FoodTech #OpenAI**
+- The 86 flavour values are hand-made estimates, not measurements.
+- Conflict rules look at pairs. They do not know that some classics, such as a White Russian, work thanks to the technique.
+- It is not a guide for allergies.

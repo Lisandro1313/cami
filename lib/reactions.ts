@@ -1,25 +1,18 @@
-/**
- * CAMI Chemical Reactions Matrix
- * 
- * Reglas químicas y culinarias para detectar conflictos y sinergias
- */
+// Kitchen and bar rules: pairs of ingredients that react or clash, and how to solve it
+export type Severity = 'low' | 'medium' | 'high' | 'critical';
 
-export interface ReactionRule {
+export interface Rule {
   id: string;
   name: string;
-  type: 'chemical' | 'flavor-clash' | 'texture' | 'visual' | 'aroma-clash' | 'cultural';
-  severity: 'low' | 'medium' | 'high' | 'critical';
-  trigger: {
-    ingredientA: string[]; // patterns o nombres
-    ingredientB: string[]; // patterns o nombres
-  };
+  type: string;
+  severity: Severity;
+  trigger: { ingredientA: string[]; ingredientB: string[] };
   effect: string;
   explanation: string;
   solution?: string;
-  examples: string[];
 }
 
-export const REACTION_RULES: ReactionRule[] = [
+export const RULES: Rule[] = [
   // ===== QUÍMICAS CRÍTICAS =====
   {
     id: 'acid_dairy_curdle',
@@ -33,7 +26,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Coagulación y separación de proteínas lácteas',
     explanation: 'El ácido desnaturaliza las proteínas de la leche (caseína), causando separación visible y textura grumosa.',
     solution: 'Usar alternativas no lácteas, o acidificar gradualmente con temperatura controlada.',
-    examples: ['Milk + Lemon Juice', 'Cream + Wine', 'Yogurt + Vinegar'],
   },
   
   {
@@ -48,7 +40,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Coagulación de proteínas por alcohol',
     explanation: 'Alcoholes fuertes (>30%) pueden desnaturalizar proteínas, especialmente en huevos y lácteos.',
     solution: 'Diluir el alcohol, o usar técnicas de emulsificación rápida (shake violento).',
-    examples: ['Vodka + Milk (White Russian funciona por técnica)', 'Tequila + Egg White'],
   },
   
   {
@@ -63,7 +54,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Sabor metálico y astringencia desagradable',
     explanation: 'Los taninos se unen a proteínas del pescado, generando retrogusto metálico.',
     solution: 'Usar vinos blancos o bebidas sin taninos.',
-    examples: ['Red Wine + Salmon', 'Black Tea + Oysters'],
   },
   
   {
@@ -78,7 +68,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Pardeamiento enzimático (color marrón)',
     explanation: 'La enzima polifenol oxidasa reacciona con oxígeno, oscureciendo el ingrediente.',
     solution: 'Usar ácido cítrico (limón), o sumergir en agua fría.',
-    examples: ['Apple slices', 'Guacamole', 'Banana'],
   },
   
   // ===== CHOQUES DE SABOR =====
@@ -94,7 +83,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Amargor abrumador e inbebible',
     explanation: 'La acumulación de compuestos amargos (quinina, cafeína, alcaloides) supera el umbral de palatabilidad.',
     solution: 'Balancear con dulzor (azúcar, miel) o acidez (cítricos).',
-    examples: ['Campari + Fernet', 'Fernet + Coffee + Dark Chocolate'],
   },
   
   {
@@ -109,7 +97,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Dulzor empalagoso sin contraste',
     explanation: 'La falta de acidez o amargor convierte la bebida en jarabe denso.',
     solution: 'Agregar acidez (limón, lima) o amargos.',
-    examples: ['Honey + Simple Syrup + Grenadine', 'Condensed Milk + Sugar'],
   },
   
   {
@@ -124,7 +111,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Choque sensorial insoportable',
     explanation: 'Los compuestos sulfurosos del ajo (alicina) son incompatibles con dulces.',
     solution: 'No hay solución. Evitar completamente.',
-    examples: ['Garlic Ice Cream (novelty, no real)', 'Onion Chocolate'],
   },
   
   {
@@ -139,7 +125,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Confusión aromática, falta de foco',
     explanation: 'Menta (mentol) y cítricos compiten en notas frescas, generando caos.',
     solution: 'Usar uno como protagonista y el otro como acento sutil.',
-    examples: ['Mojito with excessive lemon', 'Mint + Grapefruit overload'],
   },
   
   // ===== TEXTURA =====
@@ -149,13 +134,12 @@ export const REACTION_RULES: ReactionRule[] = [
     type: 'texture',
     severity: 'medium',
     trigger: {
-      ingredientA: ['soda', 'sparkling water', 'champagne', 'prosecco', 'soda'],
+      ingredientA: ['soda', 'sparkling water', 'champagne', 'prosecco'],
       ingredientB: ['milk', 'cream', 'yogurt', 'leche'],
     },
     effect: 'Espuma excesiva y textura desagradable',
     explanation: 'El CO₂ interactúa con grasas lácteas, generando espuma inestable.',
     solution: 'Usar lácteos ligeros o evitar carbonatación.',
-    examples: ['Milk + Soda', 'Cream + Champagne'],
   },
   
   {
@@ -170,7 +154,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Gelatina no cuaja (bromelina y papaína degradan colágeno)',
     explanation: 'Enzimas proteolíticas de frutas tropicales destruyen proteínas de gelatina.',
     solution: 'Usar frutas cocidas (enzimas inactivadas) o gelatina vegetal.',
-    examples: ['Pineapple Jello', 'Kiwi Gelatin'],
   },
   
   {
@@ -185,7 +168,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Separación de fases, textura aceitosa',
     explanation: 'Aceite y agua son inmiscibles sin emulsionantes (lecitina, yema).',
     solution: 'Agregar emulsionante (mostaza, yema de huevo) y batir.',
-    examples: ['Oil + Vinegar (vinaigrette needs emulsification)', 'Butter + Water'],
   },
   
   // ===== VISUAL =====
@@ -201,7 +183,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Color marrón fangoso poco apetecible',
     explanation: 'Clorofila (verde) + antocianinas (rojo) = tonos marrones.',
     solution: 'Separar colores en capas o usar ingredientes de color complementario.',
-    examples: ['Spinach + Red Wine Sauce', 'Kale + Beetroot Smoothie'],
   },
   
   {
@@ -216,7 +197,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Color gris cemento',
     explanation: 'Mezcla de pigmentos negros y blancos genera gris opaco.',
     solution: 'Mantener colores separados visualmente.',
-    examples: ['Squid Ink Pasta with Cream', 'Charcoal Smoothie with Milk'],
   },
   
   // ===== AROMA =====
@@ -232,7 +212,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Contraste aromático nauseabundo',
     explanation: 'Compuestos volátiles marinos (TMA) chocan con vanilina dulce.',
     solution: 'Evitar completamente esta combinación.',
-    examples: ['Fish with Vanilla Sauce', 'Anchovy + Vanilla Ice Cream'],
   },
   
   {
@@ -247,7 +226,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Aroma sulfuroso dominante',
     explanation: 'Compuestos de azufre del durian enmascaran todo.',
     solution: 'Usar durian solo, o no usarlo.',
-    examples: ['Durian + Chocolate', 'Durian + Coffee'],
   },
   
   // ===== CULTURALES =====
@@ -263,7 +241,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Choque de perfiles regionales (japonés vs italiano)',
     explanation: 'Umami de soja vs acidez de tomate italiano genera confusión cultural.',
     solution: 'Mantener coherencia regional en el plato.',
-    examples: ['Sushi with Marinara', 'Miso Pasta'],
   },
   
   // ===== ESPECÍFICAS DE COCKTAIL =====
@@ -279,7 +256,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Amargor alcohólico brutal',
     explanation: 'Alcohol alto + amargo extremo sin balance = inbebible.',
     solution: 'Agregar dulzor fuerte (jarabe, licor dulce) y acidez (cítricos).',
-    examples: ['Vodka + Fernet (sin balance)', 'Gin + Campari + Fernet'],
   },
   
   {
@@ -294,7 +270,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Coagulación instantánea',
     explanation: 'Ácido cítrico coagula proteínas lácteas en segundos.',
     solution: 'Evitar. Si es necesario, usar leche condensada dulce (más estable).',
-    examples: ['Orange Julius (requiere técnica especial)', 'OJ + Milk'],
   },
   
   {
@@ -309,7 +284,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Textura extraña, posible separación',
     explanation: 'Tequila (40% alcohol) puede separar grasas lácteas.',
     solution: 'Usar licores de tequila más suaves (ej. tequila cream liqueur comercial).',
-    examples: ['Tequila + Heavy Cream'],
   },
   
   // ===== MÁS REGLAS =====
@@ -325,7 +299,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Salinidad excesiva',
     explanation: 'Acumulación de sodio supera umbral de palatabilidad (>2000mg).',
     solution: 'Reducir ingredientes salados, agregar acidez o dulzor.',
-    examples: ['Soy Sauce + Anchovies + Olives'],
   },
   
   {
@@ -340,7 +313,6 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Posible coagulación parcial',
     explanation: 'Alcohol >40% puede empezar a coagular proteínas de huevo.',
     solution: 'Shake vigorosamente con hielo para emulsificar rápido.',
-    examples: ['Whiskey Sour with Egg White (funciona con técnica)', 'Pisco Sour'],
   },
   
   {
@@ -355,59 +327,33 @@ export const REACTION_RULES: ReactionRule[] = [
     effect: 'Derretimiento instantáneo',
     explanation: 'Choque térmico derrite el helado antes de consumir.',
     solution: 'Servir en capas o consumir rápido (affogato).',
-    examples: ['Affogato (espresso + gelato, intencional)', 'Hot Fudge + Ice Cream'],
   },
 ];
 
-// ===== FUNCIONES DE UTILIDAD =====
+const clean = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-export function findReactionsForPair(ingredientA: string, ingredientB: string): ReactionRule[] {
-  const lowerA = ingredientA.toLowerCase();
-  const lowerB = ingredientB.toLowerCase();
-  const reactions: ReactionRule[] = [];
-  
-  for (const rule of REACTION_RULES) {
-    const matchA = rule.trigger.ingredientA.some(pattern => 
-      pattern === '*' || lowerA.includes(pattern.toLowerCase())
-    );
-    const matchB = rule.trigger.ingredientB.some(pattern => 
-      pattern === '*' || lowerB.includes(pattern.toLowerCase())
-    );
-    
-    if (matchA && matchB) {
-      reactions.push(rule);
+// Whole words only: "gin" must not match "ginger", nor "sal" match "salmón"
+function mentions(names: string[], pattern: string): boolean {
+  if (pattern === '*') return true;
+  const word = new RegExp(`(^|[^a-z])${clean(pattern)}(es|s)?([^a-z]|$)`);
+  return names.some((name) => word.test(clean(name)));
+}
+
+export interface Conflict { rule: Rule; between: [string, string] }
+
+// names[i] holds every name of ingredient i: what the person typed and what the rules look for
+export function findConflicts(ingredients: { name: string; names: string[] }[]): Conflict[] {
+  const conflicts: Conflict[] = [];
+  for (const rule of RULES) {
+    for (const a of ingredients) {
+      const b = ingredients.find((other) => other !== a
+        && rule.trigger.ingredientA.some((pattern) => mentions(a.names, pattern))
+        && rule.trigger.ingredientB.some((pattern) => mentions(other.names, pattern)));
+      if (b) {
+        conflicts.push({ rule, between: [a.name, b.name] });
+        break; // one warning per rule is enough
+      }
     }
   }
-  
-  return reactions;
-}
-
-export function analyzeRecipeConflicts(ingredients: string[]): ReactionRule[] {
-  const conflicts: ReactionRule[] = [];
-  
-  for (let i = 0; i < ingredients.length; i++) {
-    for (let j = i + 1; j < ingredients.length; j++) {
-      const reactions = findReactionsForPair(ingredients[i], ingredients[j]);
-      conflicts.push(...reactions);
-    }
-  }
-  
-  // Deduplicate by ID
-  const uniqueConflicts = conflicts.filter((rule, index, self) => 
-    index === self.findIndex(r => r.id === rule.id)
-  );
-  
-  return uniqueConflicts;
-}
-
-export function getReactionById(id: string): ReactionRule | undefined {
-  return REACTION_RULES.find(rule => rule.id === id);
-}
-
-export function getReactionsByType(type: ReactionRule['type']): ReactionRule[] {
-  return REACTION_RULES.filter(rule => rule.type === type);
-}
-
-export function getReactionsBySeverity(severity: ReactionRule['severity']): ReactionRule[] {
-  return REACTION_RULES.filter(rule => rule.severity === severity);
+  return conflicts;
 }
