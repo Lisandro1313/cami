@@ -10,7 +10,7 @@ import path from 'path';
 import { transformToCamiIngredient, UsdaRecord } from '../lib/usda-to-cami';
 
 // ===== CONFIGURACIÓN =====
-const USDA_API_KEY = process.env.USDA_API_KEY || 'CLAVE_ELIMINADA';
+const USDA_API_KEY = process.env.USDA_API_KEY || 'DEMO_KEY';
 const USDA_BASE_URL = 'https://api.nal.usda.gov/fdc/v1';
 const OUTPUT_DIR = path.join(process.cwd(), 'data');
 const BATCH_SIZE = 50;
